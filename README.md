@@ -393,6 +393,10 @@ Note: This returns immediately; the API call happens in background.
 - **File Limits**: Demo tested with files < 100 MB; adjust in code for larger uploads
 - **Persistence**: Azurite data is ephemeral; survives `docker-compose restart` but not `down -v`
 
+## Azure Cost Estimate
+
+See [Azure cost calculation](docs/AZURE_COST_CALCULATION.md) for the proposed Azure resources, pricing assumptions, calculation methodology, and instructions for updating the estimate. The configurable model is available in [azure-cost-estimate.xlsx](docs/azure-cost-estimate.xlsx).
+
 ## Next Steps
 
 1. **Real Azure**: Swap Azurite connection string for real Azure Storage
