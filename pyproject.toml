@@ -1,0 +1,18 @@
+[project]
+name = "sa-event-zip-processor"
+version = "0.1.0"
+description = "Sample demonstrating zip upload, decompress, and Azure Storage integration"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.32.0",
+    "azure-storage-blob==12.24.0",
+    "requests==2.33.0",
+    "python-dotenv==1.0.1",
+    "python-multipart==0.0.9",
+]
+
+[dependency-groups]
+dev = [
+    "openpyxl>=3.1.5",
+]

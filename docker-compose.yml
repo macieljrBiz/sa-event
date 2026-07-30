@@ -1,0 +1,46 @@
+services:
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
+    environment:
+      AZURITE_ACCOUNTS: "devstoreaccount1:devstorekey1=="
+    volumes:
+      - azurite_data:/data
+    networks:
+      - sa-event-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      AZURE_STORAGE_CONNECTION_STRING: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=devstorekey1==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+      API_PORT: "8000"
+    command: /bin/sh -c ".venv/bin/python -m uvicorn api.app:app --host 0.0.0.0 --port 8000"
+    networks:
+      - sa-event-network
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      AZURE_STORAGE_CONNECTION_STRING: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=devstorekey1==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+      API_ENDPOINT: "http://api:8000"
+    command: /bin/sh -c ".venv/bin/python -m uvicorn server.main:app --host 0.0.0.0 --port 8000"
+    networks:
+      - sa-event-network
+
+volumes:
+  azurite_data:
+
+networks:
+  sa-event-network:
+    driver: bridge
