@@ -401,3 +401,9 @@ Note: This returns immediately; the API call happens in background.
 4. **Monitoring**: Add Application Insights instrumentation
 5. **Validation**: Add file type/size/count restrictions
 6. **Retry Logic**: Implement exponential backoff for API calls
+
+7. ---
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
