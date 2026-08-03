@@ -406,4 +406,19 @@ Note: This returns immediately; the API call happens in background.
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+> ⚠️ **SAMPLE CODE — NOT FOR PRODUCTION USE**
+>
+> This repository contains **demonstration and educational sample code only**.
+> It is provided strictly to illustrate a concept and **must not be used in
+> production systems, commercial applications, or any environment where
+> reliability, security, or data integrity is required.**
+>
+> The code has **no warranty of any kind** — no guarantees of correctness,
+> security, performance, or fitness for a particular purpose.
+> It may contain bugs, security vulnerabilities, and incomplete error handling
+> that are intentionally left out of scope for a sample.
+>
+> **Use at your own risk. The authors accept no liability for any damages,
+> data loss, or security incidents arising from the use of this code.**
+
+This sample is licensed under the [MIT License](LICENSE).
