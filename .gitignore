@@ -42,6 +42,7 @@ env/
 *.zip
 create_example_zip.py
 /tmp/
+/docs/
 .DS_Store
 
 # Docker
